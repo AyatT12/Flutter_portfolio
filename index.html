@@ -336,7 +336,7 @@
         const apps = [
             {
                 name: "Islami",
-                video: "videos/Islami_Ayat.mp4",
+                video: "https://res.cloudinary.com/ci2rlswy/video/upload/v1798392614/Islami_Ayat.mp4",
                 problem: "Replaces fragmented worship tools by unifying offline Quran, Hadith, a Tasbih counter, and live Quran radio in one distraction-free app.",
                 role: "Built the end-to-end Flutter UI, local asset parsing, live audio streaming, Dark/Light themes, and Arabic/English RTL localization.",
                 decision: "Loaded 114 Surah text files asynchronously on demand rather than at startup, keeping memory usage low and app launch instant.",
@@ -344,7 +344,7 @@
             },
             {
                 name: "Evently",
-                video: "videos/Evently.mp4",
+                video: "https://res.cloudinary.com/ci2rlswy/video/upload/v1798393560/Evently.mp4",
                 problem: "Centralizes local event discovery, scheduling, and bookmarking instead of losing plans across scattered chat groups.",
                 role: "Engineered Firebase Authentication, real-time Cloud Firestore CRUD operations, Google Maps venue picking, and bilingual theme support.",
                 decision: "Decoupled user favorites from the main events collection using real-time streams so bookmark toggles update instantly without heavy compound queries.",
@@ -352,7 +352,7 @@
             },
             {
                 name: "News",
-                video: "videos/News_app.mp4",
+                video: "https://res.cloudinary.com/ci2rlswy/video/upload/v1798392942/News_app.mp4",
                 problem: "Cuts through slow, ad-heavy news sites by aggregating live global headlines into a fast, categorized, and searchable feed.",
                 role: "Architected the networking layer, category and source filtering, keyword search, in-app article browsing, and clean state handling.",
                 decision: "Separated source-tab state from the article feed and debounced search queries to prevent race conditions and wasted API calls.",
@@ -360,7 +360,7 @@
             },
             {
                 name: "Movies",
-                video: "videos/Movies.webm",
+                video: "https://res.cloudinary.com/ci2rlswy/video/upload/v1798393764/Movies.webm",
                 problem: "Helps movie fans discover trending releases, explore trailers and cast details, and keep a persistent watchlist in one place.",
                 role: "Integrated the TMDB API, built instant movie search, and implemented persistent watchlist storage with smooth poster caching.",
                 decision: "Persisted full movie summary models locally on bookmark and cached poster images to ensure offline watchlist access and 60fps scrolling.",
@@ -368,7 +368,7 @@
             },
             {
                 name: "Clinic management",
-                video: "videos/Clinic.webm",
+                video: "https://res.cloudinary.com/ci2rlswy/video/upload/v1798393457/Clinic.webm",
                 problem: "Streamlines clinic operations by replacing paper records with digital appointment scheduling, patient profiles, and visit tracking.",
                 role: "Developed role-based workflows, appointment booking calendars, patient history management, and real-time status updates.",
                 decision: "Structured appointment slots around strict date/time validation to prevent double-bookings while keeping schedule lookups fast.",
