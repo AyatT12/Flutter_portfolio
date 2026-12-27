@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Ayat Saber, Flutter Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Figtree:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0c1230;
+            --ink: #eef1ff;
+            --mute: #aab3d6;
+            --line: #ffffff22;
+            --a: #8ab4ff
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font: 1.05rem/1.65 Figtree, system-ui, sans-serif;
+            overflow-x: clip;
+            padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom)
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Sora, system-ui, sans-serif;
+            line-height: 1.15
+        }
+
+        .wrap {
+            width: min(1040px, 100% - 40px);
+            margin: auto
+        }
+
+        a {
+            color: inherit
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 20px 0
+        }
+
+        nav div {
+            display: flex;
+            gap: 20px
+        }
+
+        nav a {
+            text-decoration: none;
+            padding: 4px 0
+        }
+
+        header {
+            min-height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 22px;
+            position: relative
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            width: 60vw;
+            height: 60vw;
+            max-width: 520px;
+            max-height: 520px;
+            right: -10%;
+            top: 5%;
+            background: radial-gradient(#3d6bff66, transparent 65%);
+            animation: drift 9s ease-in-out infinite alternate;
+            z-index: -1
+        }
+
+        @keyframes drift {
+            to {
+                transform: translate(-25%, 20%)
+            }
+        }
+
+        h1 {
+            font-size: clamp(2.3rem, 7vw, 4.6rem);
+            animation: rise .8s both
+        }
+
+        header p {
+            max-width: 34em;
+            color: var(--mute);
+            animation: rise .8s .15s both
+        }
+
+        header .btns {
+            animation: rise .8s .3s both
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                translate: 0 24px
+            }
+        }
+
+        .btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px
+        }
+
+        .btn {
+            padding: 12px 26px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            text-decoration: none;
+            font-weight: 600
+        }
+
+        .btn.main {
+            background: var(--a);
+            color: #0c1230;
+            border-color: var(--a)
+        }
+
+        h2 {
+            font-size: clamp(1.6rem, 4vw, 2.4rem);
+            margin-bottom: 28px
+        }
+
+        section {
+            padding: 64px 0;
+            scroll-margin-top: 12px
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px
+        }
+
+        .skills div {
+            border-top: 2px solid var(--a);
+            padding-top: 14px
+        }
+
+        .skills p,
+        .app p {
+            color: var(--mute)
+        }
+
+        .app {
+            display: grid;
+            grid-template-columns: 1fr 270px;
+            gap: 56px;
+            align-items: center;
+            padding: 48px 0;
+            border-top: 1px solid var(--line)
+        }
+
+        .app:nth-of-type(even) {
+            grid-template-columns: 270px 1fr
+        }
+
+        .app:nth-of-type(even) .phone {
+            order: -1
+        }
+
+        .app h3 {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            margin-bottom: 14px
+        }
+
+        .app-details {
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        .app-details strong {
+            color: var(--ink);
+            font-weight: 600
+        }
+
+        .app ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            list-style: none;
+            margin-top: 20px
+        }
+
+        .app li {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 2px 12px;
+            font-size: .95rem
+        }
+
+        .phone {
+            width: 100%;
+            max-width: 270px;
+            justify-self: center;
+            border: 7px solid #000;
+            border-radius: 36px;
+            overflow: hidden;
+            background: #000;
+            box-shadow: 0 24px 70px #0009
+        }
+
+        .phone video {
+            display: block;
+            width: 100%;
+            aspect-ratio: 9/19;
+            object-fit: cover
+        }
+
+        .js .reveal {
+            opacity: 0;
+            translate: 0 32px;
+            transition: opacity .7s, translate .7s
+        }
+
+        .js .reveal.in {
+            opacity: 1;
+            translate: 0
+        }
+
+        footer {
+            text-align: center;
+            padding: 80px 0;
+            border-top: 1px solid var(--line)
+        }
+
+        footer .btns {
+            justify-content: center
+        }
+
+        @media(max-width:700px) {
+            header {
+                min-height: 68vh
+            }
+
+            .app,
+            .app:nth-of-type(even) {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 28px
+            }
+
+            .app:nth-of-type(even) .phone {
+                order: 0
+            }
+
+            .phone {
+                max-width: min(270px, 78vw)
+            }
+
+            .btn {
+                flex: 1 1 100%;
+                text-align: center
+            }
+
+            section {
+                padding: 44px 0
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation: none !important;
+                transition: none !important
+            }
+
+            html {
+                scroll-behavior: auto
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <nav><strong>Ayat Saber</strong>
+            <div><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+        </nav>
+        <header>
+            <h1>Flutter Developer</h1>
+            <p>I’m Ayat Saber. I build mobile apps with a focus on clean architecture, maintainable code and a smooth
+                user experience.</p>
+            <div class="btns"><a class="btn main" href="#work">See my work</a><a class="btn"
+                    href="mailto:ayatsaber074@gmail.com">Email me</a></div>
+        </header>
+        <section id="work">
+            <h2>Selected work</h2>
+            <div id="list"></div>
+        </section>
+        <section id="skills">
+            <h2>How I work</h2>
+            <div class="skills">
+                <div class="reveal">
+                    <h3>Architecture</h3>
+                    <p>Clean Architecture, clear layers and predictable state management.</p>
+                </div>
+                <div class="reveal">
+                    <h3>Quality</h3>
+                    <p>Testing, code review and readable code a team can maintain.</p>
+                </div>
+                <div class="reveal">
+                    <h3>Delivery</h3>
+                    <p>API integration, performance tuning and release to the app stores.</p>
+                </div>
+            </div>
+        </section>
+        <footer id="contact">
+            <h2>Let’s talk about your project</h2>
+            <div class="btns"><a class="btn main" href="mailto:ayatsaber074@gmail.com">ayatsaber074@gmail.com</a></div>
+        </footer>
+    </div>
+    <script>
+        const apps = [
+            {
+                name: "Islami",
+                video: "videos/Islami_Ayat.mp4",
+                problem: "Replaces fragmented worship tools by unifying offline Quran, Hadith, a Tasbih counter, and live Quran radio in one distraction-free app.",
+                role: "Built the end-to-end Flutter UI, local asset parsing, live audio streaming, Dark/Light themes, and Arabic/English RTL localization.",
+                decision: "Loaded 114 Surah text files asynchronously on demand rather than at startup, keeping memory usage low and app launch instant.",
+                tags: ["Flutter", "Provider", "REST API", "Audio Player", "Localization"]
+            },
+            {
+                name: "Evently",
+                video: "videos/Evently.mp4",
+                problem: "Centralizes local event discovery, scheduling, and bookmarking instead of losing plans across scattered chat groups.",
+                role: "Engineered Firebase Authentication, real-time Cloud Firestore CRUD operations, Google Maps venue picking, and bilingual theme support.",
+                decision: "Decoupled user favorites from the main events collection using real-time streams so bookmark toggles update instantly without heavy compound queries.",
+                tags: ["Flutter", "Firebase Auth", "Cloud Firestore", "Google Maps", "Provider"]
+            },
+            {
+                name: "News",
+                video: "videos/News_app.mp4",
+                problem: "Cuts through slow, ad-heavy news sites by aggregating live global headlines into a fast, categorized, and searchable feed.",
+                role: "Architected the networking layer, category and source filtering, keyword search, in-app article browsing, and clean state handling.",
+                decision: "Separated source-tab state from the article feed and debounced search queries to prevent race conditions and wasted API calls.",
+                tags: ["Flutter", "Bloc / Cubit", "REST API", "Clean Architecture", "WebView"]
+            },
+            {
+                name: "Movies",
+                video: "videos/Movies.webm",
+                problem: "Helps movie fans discover trending releases, explore trailers and cast details, and keep a persistent watchlist in one place.",
+                role: "Integrated the TMDB API, built instant movie search, and implemented persistent watchlist storage with smooth poster caching.",
+                decision: "Persisted full movie summary models locally on bookmark and cached poster images to ensure offline watchlist access and 60fps scrolling.",
+                tags: ["Flutter", "TMDB API", "Bloc / Cubit", "Local Storage", "Cached Images"]
+            },
+            {
+                name: "Clinic management",
+                video: "videos/Clinic.webm",
+                problem: "Streamlines clinic operations by replacing paper records with digital appointment scheduling, patient profiles, and visit tracking.",
+                role: "Developed role-based workflows, appointment booking calendars, patient history management, and real-time status updates.",
+                decision: "Structured appointment slots around strict date/time validation to prevent double-bookings while keeping schedule lookups fast.",
+                tags: ["Flutter", "Firebase", "Bloc / Cubit", "Clean Architecture"]
+            }
+        ];
+
+        document.getElementById("list").innerHTML = apps.map(a => `
+            <article class="app reveal">
+                <div>
+                    <h3>${a.name}</h3>
+                    <div class="app-details">
+                        <p><strong>The Problem:</strong> ${a.problem}</p>
+                        <p><strong>My Role:</strong> ${a.role}</p>
+                        <p><strong>Key Decision:</strong> ${a.decision}</p>
+                    </div>
+                    <ul>${a.tags.map(t => `<li>${t}</li>`).join("")}</ul>
+                </div>
+                <div class="phone">
+                    <video src="${a.video}" muted loop playsinline preload="metadata" controls aria-label="${a.name} demo"></video>
+                </div>
+            </article>
+        `).join("");
+
+        if ("IntersectionObserver" in window) {
+            document.documentElement.classList.add("js");
+            const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), { threshold: .1 });
+            document.querySelectorAll(".reveal").forEach(el => seen.observe(el));
+            const play = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => { }) : e.target.pause()), { threshold: .6 });
+            document.querySelectorAll("video").forEach(v => play.observe(v));
+        }
+    </script>
+</body>
+
+</html>
